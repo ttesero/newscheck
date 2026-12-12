@@ -1,0 +1,127 @@
+# NewsCheck — Multimodal News Credibility Assessment
+
+A modular frontend for assessing the credibility of news content by **text, image and video**.
+It is the user-facing prototype for the master's thesis *“Development of Multimodal Analysis Methods
+for Assessing the Credibility of News Content”* (Astana IT University) and is built as
+**Assignment 1 — Modular Frontend Application Architecture** for the *Advanced Frontend* course.
+
+![Architecture](docs/architecture.png)
+
+## Features
+
+| Module | What it does |
+|---|---|
+| **Auth & profile** | Sign in, session restore, profile editing, three roles (admin, analyst, user) |
+| **Analysis** ★ | Submit a news item (text + optional image/video URL) and get a credibility score per modality and an overall verdict |
+| **Dashboard** | Statistics and charts: verdict distribution, average score by modality, 14-day trend (admin & analyst only) |
+| **History** | All analyses with debounced search and verdict filter stored in the URL |
+| **Notifications** | Bell with unread counter + toasts, triggered by events in other modules |
+| **Settings** | Light/dark theme, low-credibility alert threshold, notification toggle, simulated API failures (admin) |
+
+## Tech stack
+
+- **React 19 + TypeScript**, built with **Vite**
+- **Redux Toolkit**: slices, `createAsyncThunk`, entity adapter, listener middleware
+- **React Router 7**: nested routes, protected and role-based routes
+- **Mock Service Worker (MSW)** as a mock REST API (the same handlers will be reused in tests)
+- **Recharts** for data visualization
+- Plain CSS with **design tokens** (CSS custom properties) for light/dark themes
+
+## Getting started
+
+Requirements: **Node.js 20+** and npm.
+
+```bash
+git clone https://github.com/ttesero/newscheck.git
+cd newscheck
+npm install
+npm run dev
+```
+
+Open http://localhost:5173 and sign in with a demo account (or click a chip on the login page):
+
+| Role | Email | Password | Access |
+|---|---|---|---|
+| Administrator | admin@newscheck.kz | admin123 | everything + developer settings |
+| Analyst | analyst@newscheck.kz | analyst123 | dashboard, analysis, history (all users) |
+| User | user@newscheck.kz | user123 | analysis and own history only |
+
+### Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Type-check and build for production into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Lint the code with oxlint |
+
+### Environment variables (optional)
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `VITE_API_URL` | `/api` | Base URL of the REST API |
+| `VITE_USE_MOCKS` | `true` | Start MSW. Set to `false` to call a real backend |
+
+## Architecture
+
+The app is organized **by feature**, not by file type. Dependencies only point downward:
+
+```
+app  →  pages / layouts  →  features  →  shared, core
+```
+
+- **app/**: composition root. Creates the store, the router and the **listener middleware** that connects features.
+- **pages/**: thin route components that only compose feature containers.
+- **features/**: independent modules. Each has the same inner structure and a public `index.ts`:
+  - `containers/`: connect to state and side effects (**Container**)
+  - `components/`: pure UI, props in, events out (**Presenter**)
+  - `hooks/`: custom hooks that hide Redux from components
+  - `model/`: slice, thunks and selectors (business logic and state)
+  - `api/`: HTTP calls only (data access)
+- **shared/**: reusable UI kit, hooks, helpers and design tokens with no business logic.
+- **core/**: the HTTP client (the only place that calls `fetch`) and configuration.
+- **mocks/**: MSW handlers, in-memory database and a scoring engine that imitates the ML model.
+
+### Cross-feature communication
+
+Features never import each other's slices to react to events. Instead, `app/listeners.ts` subscribes to actions:
+
+- `analysis/submit/fulfilled` → adds a notification, a low-credibility warning (based on the settings threshold) and refreshes dashboard stats
+- `analysis/submit/rejected` → error notification
+- any `settings/*` action → settings are saved to localStorage
+
+Example: analyze a news item on the **Analyze** page → the bell counter increases, a toast appears, and the **Dashboard** numbers update. None of these modules knows about the others.
+
+### Async state
+
+Every request stores `status: 'idle' | 'loading' | 'succeeded' | 'failed'` and `error`. The shared `<AsyncView>` renders a spinner, an error with a *Try again* button, or the content. The list request remembers its `requestId`, so only the latest response may update the state. This prevents race conditions when filters change quickly; outdated requests are also aborted.
+
+To test error states, sign in as **admin** → Settings → *Simulate API failures*.
+
+## Project structure
+
+See [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md).
+
+## Mock API
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/login` | Sign in, returns user and token |
+| GET | `/api/auth/me` | Current user by token |
+| PATCH | `/api/auth/profile` | Update name or organization |
+| GET | `/api/analyses?verdict=&search=` | List (users see only their own) |
+| GET | `/api/analyses/:id` | One analysis |
+| POST | `/api/analyses` | Run a new analysis (≈1.8 s delay) |
+| GET | `/api/stats` | Dashboard statistics (admin and analyst) |
+
+## Roadmap (next assignments)
+
+- **A2**: performance profiling of a 2,000+ row dataset table, memoization, virtualization, lazy loading
+- **A3**: advanced routing and RBAC, query-string filters, lazy routes
+- **A4**: multi-step “submit news” form with Zod and async validation
+- **A5**: unit, integration (MSW) and Playwright E2E tests, 80% branch coverage
+- **A6**: design system, CI/CD with GitHub Actions, Next.js SSR
+
+---
+
+Author: **Ayaulym Aslan**, CSE-2602M, Astana IT University, 2026
