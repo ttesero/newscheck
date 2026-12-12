@@ -1,0 +1,86 @@
+import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { ROLE_LABELS, useAuth, type Role } from '@/features/auth'
+import { NotificationBell, ToastStack } from '@/features/notifications'
+
+interface NavItem {
+  to: string
+  label: string
+  icon: string
+  roles?: Role[]
+}
+
+/** Navigation is filtered by role — users never see links they cannot open. */
+const NAV_ITEMS: NavItem[] = [
+  { to: '/dashboard', label: 'Dashboard', icon: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z', roles: ['admin', 'analyst'] },
+  { to: '/analyze', label: 'Analyze news', icon: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.35-4.35' },
+  { to: '/history', label: 'History', icon: 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l4 2' },
+  { to: '/profile', label: 'Profile', icon: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8z' },
+  { to: '/settings', label: 'Settings', icon: 'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6' },
+]
+
+export function AppLayout() {
+  const { user, logout } = useAuth()
+  const navigate = useNavigate()
+  if (!user) return null
+
+  // explicit redirect without "from" state, so the next user starts on their own home page
+  const handleLogout = async () => {
+    await logout()
+    navigate('/login', { replace: true })
+  }
+
+  const items = NAV_ITEMS.filter((item) => !item.roles || item.roles.includes(user.role))
+
+  return (
+    <div className="shell">
+      <aside className="sidebar">
+        <div className="brand">
+          <span className="brand__logo" aria-hidden="true">
+            N
+          </span>
+          <span className="brand__name">NewsCheck</span>
+        </div>
+        <nav aria-label="Main">
+          <ul className="nav">
+            {items.map((item) => (
+              <li key={item.to}>
+                <NavLink to={item.to} className={({ isActive }) => `nav__link ${isActive ? 'is-active' : ''}`}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d={item.icon} />
+                  </svg>
+                  {item.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <p className="sidebar__footer">Multimodal credibility assessment · prototype</p>
+      </aside>
+
+      <div className="main">
+        <header className="topbar">
+          <div />
+          <div className="topbar__right">
+            <NotificationBell />
+            <div className="user-chip">
+              <span className="avatar" aria-hidden="true">
+                {user.name.charAt(0)}
+              </span>
+              <span className="user-chip__text">
+                <span className="user-chip__name">{user.name}</span>
+                <span className="user-chip__role">{ROLE_LABELS[user.role]}</span>
+              </span>
+            </div>
+            <button type="button" className="btn btn--ghost" onClick={handleLogout}>
+              Log out
+            </button>
+          </div>
+        </header>
+        <main className="content">
+          <Outlet />
+        </main>
+      </div>
+      <ToastStack />
+    </div>
+  )
+}
