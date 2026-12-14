@@ -14,13 +14,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
         <p className="muted">Assess the credibility of news by text, image and video.</p>
         {children}
       </div>
-      <div className="auth__aside" aria-hidden="true">
-        <div className="auth__quote">
-          <p>Text · Image · Video</p>
-          <h2>One score for news credibility</h2>
-          <span>Master’s thesis prototype — AITU</span>
-        </div>
-      </div>
+      <p className="auth__footer">Master’s thesis prototype · Astana IT University</p>
     </div>
   )
 }
