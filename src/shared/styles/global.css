@@ -108,7 +108,7 @@ textarea {
   width: 34px;
   height: 34px;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, #6d5efc, #22c1c3);
+  background: linear-gradient(135deg, #0b7f7c, #2dd4bf);
   color: #fff;
   font-weight: 800;
 }
@@ -142,7 +142,7 @@ textarea {
   color: #fff;
 }
 .nav__link.is-active {
-  background: rgb(124 116 255 / 20%);
+  background: rgb(45 212 191 / 18%);
   color: #fff;
 }
 
