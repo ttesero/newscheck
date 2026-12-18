@@ -3,6 +3,7 @@ import type { Analysis, AnalysisRequest, Modality, Verdict } from '@/features/an
 import type { ProfileUpdate } from '@/features/auth'
 import type { DashboardStats } from '@/features/dashboard'
 import { config } from '@/core/config'
+import { getDataset } from './dataset'
 import { analyses, findUserByToken, toPublicUser, users } from './db'
 import { assessCredibility } from './scoring'
 
@@ -148,5 +149,15 @@ export const handlers = [
       generatedAt: new Date().toISOString(),
     }
     return HttpResponse.json(stats)
+  }),
+
+  // ---- Dataset (Assignment 2: 5,000 records) ---------------------------------
+  http.get(`${API}/dataset`, async ({ request }) => {
+    await delay(500)
+    const user = findUserByToken(request.headers.get('Authorization'))
+    if (!user) return unauthorized()
+    if (user.role === 'user') return HttpResponse.json({ message: 'Forbidden' }, { status: 403 })
+    if (shouldFail()) return unavailable()
+    return HttpResponse.json(getDataset())
   }),
 ]

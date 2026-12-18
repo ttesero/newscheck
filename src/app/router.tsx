@@ -1,28 +1,28 @@
+import { Suspense, type ReactNode } from 'react'
 import { createBrowserRouter } from 'react-router-dom'
 import { GuestOnlyRoute, ProtectedRoute } from '@/features/auth'
 import { AppLayout } from '@/layouts/AppLayout'
+import { ForbiddenPage, HomeRedirect, NotFoundPage } from '@/pages'
 import {
   AnalysisDetailsPage,
   AnalyzePage,
   DashboardPage,
-  ForbiddenPage,
+  DatasetPage,
   HistoryPage,
-  HomeRedirect,
   LoginPage,
-  NotFoundPage,
   ProfilePage,
   SettingsPage,
-} from '@/pages'
+} from '@/pages/lazy'
+import { Spinner } from '@/shared/ui'
+
+/** Shown while a page chunk is being downloaded. */
+const withSuspense = (page: ReactNode) => <Suspense fallback={<Spinner label="Loading page…" />}>{page}</Suspense>
 
 export const router = createBrowserRouter(
   [
     {
       path: '/login',
-      element: (
-        <GuestOnlyRoute>
-          <LoginPage />
-        </GuestOnlyRoute>
-      ),
+      element: <GuestOnlyRoute>{withSuspense(<LoginPage />)}</GuestOnlyRoute>,
     },
     {
       // every route below requires a signed-in user
@@ -34,13 +34,16 @@ export const router = createBrowserRouter(
             { index: true, element: <HomeRedirect /> },
             {
               element: <ProtectedRoute allowedRoles={['admin', 'analyst']} />,
-              children: [{ path: 'dashboard', element: <DashboardPage /> }],
+              children: [
+                { path: 'dashboard', element: withSuspense(<DashboardPage />) },
+                { path: 'dataset', element: withSuspense(<DatasetPage />) },
+              ],
             },
-            { path: 'analyze', element: <AnalyzePage /> },
-            { path: 'history', element: <HistoryPage /> },
-            { path: 'analyses/:id', element: <AnalysisDetailsPage /> },
-            { path: 'profile', element: <ProfilePage /> },
-            { path: 'settings', element: <SettingsPage /> },
+            { path: 'analyze', element: withSuspense(<AnalyzePage />) },
+            { path: 'history', element: withSuspense(<HistoryPage />) },
+            { path: 'analyses/:id', element: withSuspense(<AnalysisDetailsPage />) },
+            { path: 'profile', element: withSuspense(<ProfilePage />) },
+            { path: 'settings', element: withSuspense(<SettingsPage />) },
           ],
         },
       ],

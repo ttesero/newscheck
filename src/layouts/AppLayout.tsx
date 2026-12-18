@@ -12,6 +12,7 @@ interface NavItem {
 /** Navigation is filtered by role — users never see links they cannot open. */
 const NAV_ITEMS: NavItem[] = [
   { to: '/dashboard', label: 'Dashboard', icon: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z', roles: ['admin', 'analyst'] },
+  { to: '/dataset', label: 'Dataset', icon: 'M3 3h18v18H3zM3 9h18M3 15h18M9 9v12', roles: ['admin', 'analyst'] },
   { to: '/analyze', label: 'Analyze news', icon: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.35-4.35' },
   { to: '/history', label: 'History', icon: 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l4 2' },
   { to: '/profile', label: 'Profile', icon: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8z' },

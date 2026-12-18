@@ -2,6 +2,7 @@ import { combineReducers, configureStore, type UnknownAction } from '@reduxjs/to
 import { analysisReducer } from '@/features/analysis'
 import { authReducer, logout } from '@/features/auth'
 import { dashboardReducer } from '@/features/dashboard'
+import { datasetReducer } from '@/features/dataset'
 import { notificationsReducer } from '@/features/notifications'
 import { settingsReducer } from '@/features/settings'
 import { listenerMiddleware } from './listeners'
@@ -14,6 +15,7 @@ const appReducer = combineReducers({
   auth: authReducer,
   analysis: analysisReducer,
   dashboard: dashboardReducer,
+  dataset: datasetReducer,
   notifications: notificationsReducer,
   settings: settingsReducer,
 })
@@ -30,7 +32,13 @@ const rootReducer = (state: AppState | undefined, action: UnknownAction): AppSta
 
 export const store = configureStore({
   reducer: rootReducer,
-  middleware: (getDefaultMiddleware) => getDefaultMiddleware().prepend(listenerMiddleware.middleware),
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      // dev-only safety checks walk the whole state after every action;
+      // skip the 5,000-record dataset so they stay fast
+      immutableCheck: { ignoredPaths: ['dataset.records'] },
+      serializableCheck: { ignoredPaths: ['dataset.records'] },
+    }).prepend(listenerMiddleware.middleware),
   devTools: import.meta.env.DEV,
 })
 

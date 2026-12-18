@@ -1,71 +1,17 @@
-import { Link, Navigate, useParams } from 'react-router-dom'
-import { AnalysisDetailsContainer, AnalyzeContainer } from '@/features/analysis'
-import { LoginContainer, ProfileContainer, useAuth } from '@/features/auth'
-import { DashboardContainer } from '@/features/dashboard'
-import { HistoryContainer } from '@/features/history'
-import { SettingsContainer } from '@/features/settings'
-import { AuthLayout } from '@/layouts/AuthLayout'
+import { Link, Navigate } from 'react-router-dom'
+import { useAuth } from '@/features/auth'
 import { useDocumentTitle } from '@/shared/hooks'
-import { EmptyState, PageHeader } from '@/shared/ui'
+import { EmptyState } from '@/shared/ui'
 
 /**
- * Pages are thin: they set the title and compose feature containers.
- * All logic lives inside the features.
+ * Small pages that are always needed are loaded eagerly from here.
+ * Every other page lives in its own file and is lazy-loaded by the router
+ * (React.lazy), so its code is downloaded only when the page is opened.
  */
-
-export function LoginPage() {
-  useDocumentTitle('Sign in')
-  return (
-    <AuthLayout>
-      <LoginContainer />
-    </AuthLayout>
-  )
-}
 
 export function HomeRedirect() {
   const { hasRole } = useAuth()
   return <Navigate to={hasRole('admin', 'analyst') ? '/dashboard' : '/analyze'} replace />
-}
-
-export function DashboardPage() {
-  useDocumentTitle('Dashboard')
-  return <DashboardContainer />
-}
-
-export function AnalyzePage() {
-  useDocumentTitle('Analyze news')
-  return (
-    <>
-      <PageHeader title="Analyze news" description="Get a credibility score for text, image and video content" />
-      <AnalyzeContainer />
-    </>
-  )
-}
-
-export function HistoryPage() {
-  useDocumentTitle('History')
-  return (
-    <>
-      <PageHeader title="History" description="All previously analyzed news" />
-      <HistoryContainer />
-    </>
-  )
-}
-
-export function AnalysisDetailsPage() {
-  const { id = '' } = useParams()
-  useDocumentTitle('Analysis report')
-  return <AnalysisDetailsContainer key={id} id={id} />
-}
-
-export function ProfilePage() {
-  useDocumentTitle('Profile')
-  return <ProfileContainer />
-}
-
-export function SettingsPage() {
-  useDocumentTitle('Settings')
-  return <SettingsContainer />
 }
 
 export function ForbiddenPage() {

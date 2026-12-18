@@ -13,6 +13,7 @@ for Assessing the Credibility of News Content”* (Astana IT University) and is 
 |---|---|
 | **Auth & profile** | Sign in, session restore, profile editing, three roles (admin, analyst, user) |
 | **Analysis** ★ | Submit a news item (text + optional image/video URL) and get a credibility score per modality and an overall verdict |
+| **Dataset** (A2) | 5,000 news records: search, verdict filter, sorting, details panel, summary, CSV export. Switch between the slow baseline and the optimized version (admin & analyst only) |
 | **Dashboard** | Statistics and charts: verdict distribution, average score by modality, 14-day trend (admin & analyst only) |
 | **History** | All analyses with debounced search and verdict filter stored in the URL |
 | **Notifications** | Bell with unread counter + toasts, triggered by events in other modules |
@@ -54,6 +55,8 @@ Open http://localhost:5173 and sign in with a demo account (or click a chip on t
 | `npm run build` | Type-check and build for production into `dist/` |
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` | Lint the code with oxlint |
+| `npm run build:analyze` | Production build + `dist/stats.html` bundle treemap |
+| `npm run build:profile` | Production build that keeps React Profiler timings |
 
 ### Environment variables (optional)
 
@@ -114,9 +117,23 @@ See [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md).
 | POST | `/api/analyses` | Run a new analysis (≈1.8 s delay) |
 | GET | `/api/stats` | Dashboard statistics (admin and analyst) |
 
+## Assignment 2 — Performance
+
+The Dataset page exists in two versions that can be switched live: an **intentionally slow** baseline and an optimized version
+with `React.memo`, `useMemo`, `useCallback`, list virtualization (`react-window`) and lazy loading (`React.lazy` + `Suspense`).
+
+| Metric | Baseline | Optimized | Improvement |
+|---|---:|---:|---:|
+| DOM nodes in the table | 50,011 | 202 | −99.6 % |
+| Rendering while typing a query, ms | 3564 | 6.5 | −99.8 % |
+| Sort click delay, ms | 1224 | 24 | −98 % |
+| Main JS chunk, kB | 878.6 | 375.6 | −57 % |
+
+Full results, method and screenshots: [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+
 ## Roadmap (next assignments)
 
-- **A2**: performance profiling of a 2,000+ row dataset table, memoization, virtualization, lazy loading
+- ~~**A2**: performance profiling of a 2,000+ row dataset table, memoization, virtualization, lazy loading~~ ✅ done, see below
 - **A3**: advanced routing and RBAC, query-string filters, lazy routes
 - **A4**: multi-step “submit news” form with Zod and async validation
 - **A5**: unit, integration (MSW) and Playwright E2E tests, 80% branch coverage
