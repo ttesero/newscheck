@@ -1140,6 +1140,13 @@ textarea {
 .dataset-layout.has-details {
   grid-template-columns: minmax(0, 1fr) 300px;
 }
+/* narrower columns while the details panel takes space on the right */
+.dataset-layout.has-details .dgrid {
+  --dgrid-columns: minmax(110px, 3fr) minmax(80px, 1.2fr) 96px 54px 62px 58px 76px 116px;
+}
+.dataset-layout.has-details .dgrid__cell {
+  padding: 0 6px;
+}
 .dgrid {
   --dgrid-columns: minmax(200px, 3fr) minmax(110px, 1.2fr) 104px 62px 72px 68px 100px 132px;
   background: var(--color-surface);
@@ -1158,6 +1165,7 @@ textarea {
 }
 .dgrid__body {
   height: 560px;
+  overflow-x: hidden;
   overflow-y: auto;
   scrollbar-gutter: stable;
 }
@@ -1170,7 +1178,7 @@ textarea {
 .dgrid__head {
   cursor: default;
   /* reserve the same scrollbar space as the body, so columns line up */
-  overflow-y: hidden;
+  overflow: hidden;
   scrollbar-gutter: stable;
   background: var(--color-surface-2);
   font-size: var(--text-xs);
