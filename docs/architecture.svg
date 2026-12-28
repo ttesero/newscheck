@@ -37,7 +37,7 @@
   <rect x="1020" y="130" width="330" height="92" rx="10" class="box"/>
   <text x="1036" y="156" class="t">router.tsx</text>
   <text x="1036" y="178" class="s">nested routes, ProtectedRoute,</text>
-  <text x="1036" y="196" class="s">role guard (admin, analyst, user)</text>
+  <text x="1036" y="196" class="s">role guard (admin, manager, user)</text>
 
   <!-- PAGES -->
   <rect x="30" y="260" width="1340" height="96" rx="14" fill="#f1f5f9" stroke="#cbd5e1"/>

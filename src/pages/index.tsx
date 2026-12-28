@@ -1,4 +1,4 @@
-import { Link, Navigate } from 'react-router-dom'
+import { isRouteErrorResponse, Link, Navigate, useRouteError } from 'react-router-dom'
 import { useAuth } from '@/features/auth'
 import { useDocumentTitle } from '@/shared/hooks'
 import { EmptyState } from '@/shared/ui'
@@ -10,8 +10,8 @@ import { EmptyState } from '@/shared/ui'
  */
 
 export function HomeRedirect() {
-  const { hasRole } = useAuth()
-  return <Navigate to={hasRole('admin', 'analyst') ? '/dashboard' : '/analyze'} replace />
+  const { can } = useAuth()
+  return <Navigate to={can('dashboard:view') ? '/dashboard' : '/analyze'} replace />
 }
 
 export function ForbiddenPage() {
@@ -34,6 +34,28 @@ export function NotFoundPage() {
       <EmptyState
         title="404 — Page not found"
         action={<Link className="btn btn--primary" to="/">Go home</Link>}
+      />
+    </div>
+  )
+}
+
+/**
+ * Catches anything that crashes while rendering a route, including a lazy
+ * page chunk that failed to download (e.g. the network dropped after a deploy).
+ */
+export function RouteErrorPage() {
+  const error = useRouteError()
+  const message = isRouteErrorResponse(error) ? `${error.status} ${error.statusText}` : error instanceof Error ? error.message : 'Unknown error'
+  return (
+    <div className="center-page">
+      <EmptyState
+        title="Something went wrong"
+        description={message}
+        action={
+          <button type="button" className="btn btn--primary" onClick={() => window.location.reload()}>
+            Reload the page
+          </button>
+        }
       />
     </div>
   )

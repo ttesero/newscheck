@@ -5,6 +5,7 @@ import { dashboardReducer } from '@/features/dashboard'
 import { datasetReducer } from '@/features/dataset'
 import { notificationsReducer } from '@/features/notifications'
 import { settingsReducer } from '@/features/settings'
+import { usersReducer } from '@/features/users'
 import { listenerMiddleware } from './listeners'
 
 /**
@@ -18,6 +19,7 @@ const appReducer = combineReducers({
   dataset: datasetReducer,
   notifications: notificationsReducer,
   settings: settingsReducer,
+  users: usersReducer,
 })
 
 type AppState = ReturnType<typeof appReducer>
@@ -30,17 +32,22 @@ const rootReducer = (state: AppState | undefined, action: UnknownAction): AppSta
   return appReducer(state, action)
 }
 
-export const store = configureStore({
-  reducer: rootReducer,
-  middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware({
-      // dev-only safety checks walk the whole state after every action;
-      // skip the 5,000-record dataset so they stay fast
-      immutableCheck: { ignoredPaths: ['dataset.records'] },
-      serializableCheck: { ignoredPaths: ['dataset.records'] },
-    }).prepend(listenerMiddleware.middleware),
-  devTools: import.meta.env.DEV,
-})
+/** Creates a store; tests call it with a preloaded state (e.g. a signed-in user of a given role). */
+export const makeStore = (preloadedState?: Partial<AppState>) =>
+  configureStore({
+    reducer: rootReducer,
+    preloadedState: preloadedState as AppState | undefined,
+    middleware: (getDefaultMiddleware) =>
+      getDefaultMiddleware({
+        // dev-only safety checks walk the whole state after every action;
+        // skip the 5,000-record dataset so they stay fast
+        immutableCheck: { ignoredPaths: ['dataset.records'] },
+        serializableCheck: { ignoredPaths: ['dataset.records'] },
+      }).prepend(listenerMiddleware.middleware),
+    devTools: import.meta.env.DEV,
+  })
+
+export const store = makeStore()
 
 export type RootState = ReturnType<typeof store.getState>
 export type AppDispatch = typeof store.dispatch

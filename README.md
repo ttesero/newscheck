@@ -3,7 +3,8 @@
 A modular frontend for assessing the credibility of news content by **text, image and video**.
 It is the user-facing prototype for the master's thesis *“Development of Multimodal Analysis Methods
 for Assessing the Credibility of News Content”* (Astana IT University) and is built as
-**Assignment 1 — Modular Frontend Application Architecture** for the *Advanced Frontend* course.
+**Assignment 1 — Modular Frontend Application Architecture** for the *Advanced Frontend* course
+and extended in the following assignments (A2 performance, A3 routing and RBAC).
 
 ![Architecture](docs/architecture.png)
 
@@ -11,20 +12,22 @@ for Assessing the Credibility of News Content”* (Astana IT University) and is 
 
 | Module | What it does |
 |---|---|
-| **Auth & profile** | Sign in, session restore, profile editing, three roles (admin, analyst, user) |
+| **Auth & profile** | Sign in, session restore, profile editing, three roles (admin, manager, user) |
 | **Analysis** ★ | Submit a news item (text + optional image/video URL) and get a credibility score per modality and an overall verdict |
-| **Dataset** (A2) | 5,000 news records: search, verdict filter, sorting, details panel, summary, CSV export. Switch between the slow baseline and the optimized version (admin & analyst only) |
-| **Dashboard** | Statistics and charts: verdict distribution, average score by modality, 14-day trend (admin & analyst only) |
+| **Dataset** (A2) | 5,000 news records: search, verdict filter, sorting, details panel, summary, CSV export. Switch between the slow baseline and the optimized version (admin & manager only) |
+| **Dashboard** | Statistics and charts: verdict distribution, average score by modality, 14-day trend (admin & manager only) |
 | **History** | All analyses with debounced search and verdict filter stored in the URL |
 | **Notifications** | Bell with unread counter + toasts, triggered by events in other modules |
+| **Admin** (A3) | Users list with filters in the URL, user page with nested tabs (overview, activity, access), role change and account blocking, live roles & permissions matrix (admin only) |
 | **Settings** | Light/dark theme, low-credibility alert threshold, notification toggle, simulated API failures (admin) |
 
 ## Tech stack
 
 - **React 19 + TypeScript**, built with **Vite**
 - **Redux Toolkit**: slices, `createAsyncThunk`, entity adapter, listener middleware
-- **React Router 7**: nested routes, protected and role-based routes
-- **Mock Service Worker (MSW)** as a mock REST API (the same handlers will be reused in tests)
+- **React Router 7**: nested routes and layouts, permission-based route guards, URL params, query-string filters, breadcrumbs, lazy routes
+- **Mock Service Worker (MSW)** as a mock REST API (the same handlers are used in the tests)
+- **Vitest + Testing Library** for tests
 - **Recharts** for data visualization
 - Plain CSS with **design tokens** (CSS custom properties) for light/dark themes
 
@@ -43,8 +46,8 @@ Open http://localhost:5173 and sign in with a demo account (or click a chip on t
 
 | Role | Email | Password | Access |
 |---|---|---|---|
-| Administrator | admin@newscheck.kz | admin123 | everything + developer settings |
-| Analyst | analyst@newscheck.kz | analyst123 | dashboard, analysis, history (all users) |
+| Administrator | admin@newscheck.kz | admin123 | everything + admin module + developer settings |
+| Manager | manager@newscheck.kz | manager123 | dashboard, dataset, analysis, history (all users) |
 | User | user@newscheck.kz | user123 | analysis and own history only |
 
 ### Scripts
@@ -55,6 +58,7 @@ Open http://localhost:5173 and sign in with a demo account (or click a chip on t
 | `npm run build` | Type-check and build for production into `dist/` |
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` | Lint the code with oxlint |
+| `npm test` | Run the tests (Vitest) |
 | `npm run build:analyze` | Production build + `dist/stats.html` bundle treemap |
 | `npm run build:profile` | Production build that keeps React Profiler timings |
 
@@ -115,7 +119,12 @@ See [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md).
 | GET | `/api/analyses?verdict=&search=` | List (users see only their own) |
 | GET | `/api/analyses/:id` | One analysis |
 | POST | `/api/analyses` | Run a new analysis (≈1.8 s delay) |
-| GET | `/api/stats` | Dashboard statistics (admin and analyst) |
+| GET | `/api/stats` | Dashboard statistics (admin and manager) |
+| GET | `/api/dataset` | 5,000 records (admin and manager) |
+| GET | `/api/users?search=&role=&status=` | Users list (admin) |
+| GET | `/api/users/:id` | One user (admin) |
+| GET | `/api/users/:id/analyses` | Analyses of a user (admin) |
+| PATCH | `/api/users/:id` | Change role or status (admin, not yourself) |
 
 ## Assignment 2 — Performance
 
@@ -131,10 +140,20 @@ with `React.memo`, `useMemo`, `useCallback`, list virtualization (`react-window`
 
 Full results, method and screenshots: [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
+## Assignment 3 — Routing and RBAC
+
+- **3 roles** (Administrator, Manager, User) and **7 permissions** in one table (`features/auth/lib/permissions.ts`), checked by routes, menu and API
+- **Admin module**: `/admin/users?q=&role=&status=` → `/admin/users/:userId` with nested tabs → `/admin/roles`
+- **Async data** with `createAsyncThunk`: race protection (`requestId`, abort, `condition`), loading / success / error states tied to URL params
+- **Navigation state**: filters in the URL, remembered filters for menu and breadcrumbs, `state.from` for "Back", `ScrollRestoration`
+- **58 tests** for permissions, protected routes, API access and race conditions
+
+Details, routing diagram and permission specification: [docs/ROUTING_AND_RBAC.md](docs/ROUTING_AND_RBAC.md).
+
 ## Roadmap (next assignments)
 
-- ~~**A2**: performance profiling of a 2,000+ row dataset table, memoization, virtualization, lazy loading~~ ✅ done, see below
-- **A3**: advanced routing and RBAC, query-string filters, lazy routes
+- ~~**A2**: performance profiling of a 2,000+ row dataset table, memoization, virtualization, lazy loading~~ ✅ done, see above
+- ~~**A3**: advanced routing and RBAC, query-string filters, lazy routes~~ ✅ done, see above
 - **A4**: multi-step “submit news” form with Zod and async validation
 - **A5**: unit, integration (MSW) and Playwright E2E tests, 80% branch coverage
 - **A6**: design system, CI/CD with GitHub Actions, Next.js SSR

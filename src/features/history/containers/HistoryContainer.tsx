@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useAnalysesList, VERDICTS, type Verdict } from '@/features/analysis'
-import { useDebounce } from '@/shared/hooks'
+import { useDebounce, useRememberSearch } from '@/shared/hooks'
 import { AsyncView, Card, EmptyState } from '@/shared/ui'
 import { HistoryFilters } from '../components/HistoryFilters'
 import { HistoryTable } from '../components/HistoryTable'
@@ -11,9 +11,11 @@ const parseVerdict = (value: string | null): Verdict | '' =>
 
 /**
  * Filters live in the URL (?q=…&verdict=…) so a filtered view can be
- * bookmarked or shared and survives a page reload.
+ * bookmarked or shared and survives a page reload. useRememberSearch also restores
+ * them when the user opens a report and comes back through the menu.
  */
 export function HistoryContainer() {
+  useRememberSearch()
   const [params, setParams] = useSearchParams()
   const verdict = parseVerdict(params.get('verdict'))
   const [search, setSearch] = useState(params.get('q') ?? '')

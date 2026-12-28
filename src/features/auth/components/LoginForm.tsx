@@ -4,7 +4,7 @@ import type { LoginCredentials } from '../types'
 
 const DEMO_ACCOUNTS: Array<LoginCredentials & { label: string }> = [
   { label: 'Admin', email: 'admin@newscheck.kz', password: 'admin123' },
-  { label: 'Analyst', email: 'analyst@newscheck.kz', password: 'analyst123' },
+  { label: 'Manager', email: 'manager@newscheck.kz', password: 'manager123' },
   { label: 'User', email: 'user@newscheck.kz', password: 'user123' },
 ]
 

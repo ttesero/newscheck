@@ -1,4 +1,4 @@
-export type Role = 'admin' | 'analyst' | 'user'
+export type Role = 'admin' | 'manager' | 'user'
 
 export interface User {
   id: string
@@ -21,8 +21,10 @@ export interface AuthResponse {
 
 export type ProfileUpdate = Partial<Pick<User, 'name' | 'organization'>>
 
+export const ROLES: Role[] = ['admin', 'manager', 'user']
+
 export const ROLE_LABELS: Record<Role, string> = {
   admin: 'Administrator',
-  analyst: 'Analyst',
+  manager: 'Manager',
   user: 'User',
 }

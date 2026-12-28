@@ -8,6 +8,7 @@ import {
   selectLoginError,
   selectLoginStatus,
 } from '../model/authSlice'
+import { can as canRole, type Permission } from '../lib/permissions'
 import type { LoginCredentials, Role } from '../types'
 
 /**
@@ -24,6 +25,7 @@ export function useAuth() {
   const login = useCallback((credentials: LoginCredentials) => dispatch(loginThunk(credentials)).unwrap(), [dispatch])
   const logout = useCallback(() => dispatch(logoutThunk()), [dispatch])
   const hasRole = useCallback((...roles: Role[]) => (user ? roles.includes(user.role) : false), [user])
+  const can = useCallback((permission: Permission) => canRole(user?.role, permission), [user])
 
-  return { user, isAuthenticated, loginStatus, loginError, login, logout, hasRole }
+  return { user, isAuthenticated, loginStatus, loginError, login, logout, hasRole, can }
 }

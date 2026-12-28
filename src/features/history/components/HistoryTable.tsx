@@ -1,8 +1,11 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { MODALITY_LABELS, VerdictBadge, type Analysis } from '@/features/analysis'
 import { formatDateTime } from '@/shared/lib/format'
 
 export function HistoryTable({ items }: { items: Analysis[] }) {
+  const location = useLocation()
+  // the report page uses this to link back to the same filtered list
+  const from = location.pathname + location.search
   return (
     <div className="table-wrap">
       <table className="table">
@@ -21,7 +24,7 @@ export function HistoryTable({ items }: { items: Analysis[] }) {
           {items.map((item) => (
             <tr key={item.id}>
               <td>
-                <Link className="link table__title" to={`/analyses/${item.id}`}>
+                <Link className="link table__title" to={`/analyses/${item.id}`} state={{ from }}>
                   {item.title}
                 </Link>
               </td>

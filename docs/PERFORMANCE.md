@@ -1,6 +1,6 @@
 # Assignment 2 — Performance profiling and optimization
 
-The **Dataset** page (`/dataset`, admin and analyst) shows **5,000 news records** with per-modality credibility scores:
+The **Dataset** page (`/dataset`, admin and manager) shows **5,000 news records** with per-modality credibility scores:
 search, verdict filter, sorting by any column, a details panel, summary cards and CSV export.
 It exists in two implementations that can be switched live in the page header:
 

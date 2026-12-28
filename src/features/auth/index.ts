@@ -4,6 +4,7 @@
  */
 export { LoginContainer } from './containers/LoginContainer'
 export { ProfileContainer } from './containers/ProfileContainer'
+export { PermissionMatrix } from './components/PermissionMatrix'
 export { GuestOnlyRoute, ProtectedRoute } from './routing/ProtectedRoute'
 export { useAuth } from './hooks/useAuth'
 export {
@@ -15,5 +16,6 @@ export {
   selectIsAuthenticated,
   selectSessionChecked,
 } from './model/authSlice'
-export { ROLE_LABELS } from './types'
+export { ALL_PERMISSIONS, can, PERMISSION_LABELS, ROLE_PERMISSIONS, type Permission } from './lib/permissions'
+export { ROLE_LABELS, ROLES } from './types'
 export type { ProfileUpdate, Role, User } from './types'

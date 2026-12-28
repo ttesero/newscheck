@@ -1,12 +1,13 @@
 import { useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { DatasetVersionSwitch, DatasetView, type DatasetVersion } from '@/features/dataset'
-import { useDocumentTitle } from '@/shared/hooks'
+import { useDocumentTitle, useRememberSearch } from '@/shared/hooks'
 import { perfSamples } from '@/shared/lib/perf'
 import { PageHeader, PerfHud, PerfProfiler } from '@/shared/ui'
 
 export default function DatasetPage() {
   useDocumentTitle('Dataset')
+  useRememberSearch()
   const [params, setParams] = useSearchParams()
   const version: DatasetVersion = params.get('version') === 'baseline' ? 'baseline' : 'optimized'
 

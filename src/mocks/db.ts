@@ -1,11 +1,14 @@
 import type { Analysis } from '@/features/analysis'
 import type { User } from '@/features/auth'
+import type { UserStatus } from '@/features/users'
 import { assessCredibility } from './scoring'
 
 /** In-memory "database" for the mock API. Resets on page reload. */
 
-interface StoredUser extends User {
+export interface StoredUser extends User {
   password: string
+  status: UserStatus
+  lastActiveAt: string
 }
 
 const DAY = 24 * 60 * 60 * 1000
@@ -19,15 +22,19 @@ export const users: StoredUser[] = [
     role: 'admin',
     organization: 'Astana IT University',
     createdAt: new Date(Date.now() - 120 * DAY).toISOString(),
+    status: 'active',
+    lastActiveAt: new Date(Date.now() - 0.1 * DAY).toISOString(),
   },
   {
     id: 'u2',
-    name: 'Daniyar Analyst',
-    email: 'analyst@newscheck.kz',
-    password: 'analyst123',
-    role: 'analyst',
+    name: 'Daniyar Manager',
+    email: 'manager@newscheck.kz',
+    password: 'manager123',
+    role: 'manager',
     organization: 'Fact-checking lab',
     createdAt: new Date(Date.now() - 60 * DAY).toISOString(),
+    status: 'active',
+    lastActiveAt: new Date(Date.now() - 0.4 * DAY).toISOString(),
   },
   {
     id: 'u3',
@@ -37,7 +44,33 @@ export const users: StoredUser[] = [
     role: 'user',
     organization: 'Independent reader',
     createdAt: new Date(Date.now() - 14 * DAY).toISOString(),
+    status: 'active',
+    lastActiveAt: new Date(Date.now() - 1.2 * DAY).toISOString(),
   },
+  // extra accounts for the admin "Users" module (password for all: demo123)
+  ...(
+    [
+      ['u4', 'Madina Seitkali', 'madina@newscheck.kz', 'manager', 'Fact-checking lab', 45, 'active', 2],
+      ['u5', 'Arman Zhaksylyk', 'arman@newscheck.kz', 'user', 'Journalism student', 30, 'active', 3],
+      ['u6', 'Dana Omarova', 'dana@newscheck.kz', 'user', 'Kazinform', 28, 'active', 0.7],
+      ['u7', 'Timur Bekov', 'timur@newscheck.kz', 'user', 'Independent reader', 21, 'blocked', 12],
+      ['u8', 'Aliya Nurlanovna', 'aliya@newscheck.kz', 'manager', 'Media literacy NGO', 19, 'active', 5],
+      ['u9', 'Yerlan Sadykov', 'yerlan@newscheck.kz', 'user', 'High-school teacher', 9, 'active', 1.5],
+      ['u10', 'Kamila Abenova', 'kamila@newscheck.kz', 'user', 'Tengrinews', 6, 'blocked', 4],
+      ['u11', 'Nurlan Tokayev', 'nurlan@newscheck.kz', 'admin', 'Astana IT University', 90, 'active', 8],
+      ['u12', 'Saule Kenzhebek', 'saule@newscheck.kz', 'user', 'Independent reader', 3, 'active', 0.2],
+    ] as const
+  ).map(([id, name, email, role, organization, ageDays, status, idleDays]) => ({
+    id,
+    name,
+    email,
+    password: 'demo123',
+    role,
+    organization,
+    createdAt: new Date(Date.now() - ageDays * DAY).toISOString(),
+    status,
+    lastActiveAt: new Date(Date.now() - idleDays * DAY).toISOString(),
+  })),
 ]
 
 const SEED_NEWS: Array<{ title: string; text: string; sourceUrl?: string; image?: boolean; video?: boolean }> = [
@@ -59,7 +92,7 @@ const SEED_NEWS: Array<{ title: string; text: string; sourceUrl?: string; image?
   { title: 'Free iPhones for everyone who shares this post', text: 'Share this post and get a free iPhone! 100% real, guaranteed, limited time only!!!', image: true },
 ]
 
-const seedAuthors = ['u2', 'u2', 'u1', 'u3']
+const seedAuthors = ['u2', 'u2', 'u1', 'u3', 'u4', 'u5', 'u2', 'u6', 'u8', 'u3', 'u9', 'u7']
 
 export const analyses: Analysis[] = Array.from({ length: 42 }, (_, i) => {
   const news = SEED_NEWS[i % SEED_NEWS.length]
@@ -82,7 +115,9 @@ export const analyses: Analysis[] = Array.from({ length: 42 }, (_, i) => {
 
 export const findUserByToken = (authHeader: string | null): StoredUser | undefined => {
   const token = authHeader?.replace('Bearer ', '')
-  return users.find((u) => token === `mock-token-${u.id}`)
+  // a blocked account loses access immediately, even with an old token
+  return users.find((u) => token === `mock-token-${u.id}` && u.status === 'active')
 }
 
-export const toPublicUser = ({ password: _password, ...user }: StoredUser): User => user
+/** What the client may see about the signed-in user (no password, no admin fields). */
+export const toPublicUser = ({ password: _password, status: _status, lastActiveAt: _lastActiveAt, ...user }: StoredUser): User => user

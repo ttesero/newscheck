@@ -11,12 +11,18 @@ newscheck/
 │   │   ├── App.tsx               Redux Provider, ThemeSync, session bootstrap, RouterProvider
 │   │   ├── store.ts              configureStore, root reducer (resets data on logout)
 │   │   ├── listeners.ts          listener middleware: cross-feature events
-│   │   ├── router.tsx            route tree with protected and role-based routes
+│   │   ├── router.tsx            route tree: nested layouts, permission guards, breadcrumbs (A3)
+│   │   ├── routes.test.tsx       unauthorized access scenarios (A3)
 │   │   └── hooks.ts              typed useAppDispatch / useAppSelector / createAppAsyncThunk
 │   ├── pages/
-│   │   └── index.tsx             thin route components (one per URL)
+│   │   ├── index.tsx             HomeRedirect, 403, 404, RouteErrorPage (eager)
+│   │   ├── lazy.ts               React.lazy declarations of every page
+│   │   ├── *Page.tsx             thin route components (one per URL)
+│   │   └── admin/                admin pages: users list, user page + tabs, roles (A3)
 │   ├── layouts/
-│   │   ├── AppLayout.tsx         sidebar (filtered by role), topbar, toasts
+│   │   ├── AppLayout.tsx         sidebar (filtered by permission), breadcrumbs, toasts, ScrollRestoration
+│   │   ├── AdminLayout.tsx       admin header + tabs (A3)
+│   │   ├── Breadcrumbs.tsx       built from route handle.crumb (A3)
 │   │   └── AuthLayout.tsx        login screen layout
 │   ├── features/                 ── FEATURE MODULES
 │   │   ├── auth/
@@ -25,7 +31,9 @@ newscheck/
 │   │   │   ├── hooks/useAuth.ts          facade hook for components
 │   │   │   ├── components/               LoginForm, ProfileForm (presenters)
 │   │   │   ├── containers/               LoginContainer, ProfileContainer
-│   │   │   ├── routing/ProtectedRoute.tsx  auth + role guards
+│   │   │   ├── lib/permissions.ts        role → permission table, can() (A3)
+│   │   │   ├── components/PermissionMatrix.tsx  live permission table (A3)
+│   │   │   ├── routing/ProtectedRoute.tsx  auth + permission guards
 │   │   │   ├── types.ts
 │   │   │   └── index.ts                  public API
 │   │   ├── analysis/             ★ core thesis feature
@@ -55,6 +63,13 @@ newscheck/
 │   │   │   ├── components/NotificationList.tsx
 │   │   │   ├── containers/               NotificationBell, ToastStack
 │   │   │   └── index.ts
+│   │   ├── users/                admin module (A3)
+│   │   │   ├── api/usersApi.ts           list, getById, update, activity
+│   │   │   ├── model/usersSlice.ts       entity adapter, 4 async thunks, race protection
+│   │   │   ├── hooks/                    useUsersList, useManagedUser, useUserActivity, useUpdateUser, useSelectedUser
+│   │   │   ├── components/               UsersTable, UsersFilters, UserHeader (tabs), UserAccessForm…
+│   │   │   ├── containers/               UsersListContainer, UserDetailsLayout, UserTabs
+│   │   │   └── index.ts
 │   │   └── settings/
 │   │       ├── model/settingsSlice.ts    theme, threshold, toggles (loaded from localStorage)
 │   │       ├── components/SettingsForm.tsx
@@ -62,21 +77,24 @@ newscheck/
 │   │       └── index.ts
 │   ├── shared/                   ── REUSABLE, NO BUSINESS LOGIC
 │   │   ├── ui/                   Button, Card, FormField, AsyncView, Spinner, ErrorState, EmptyState, PageHeader
-│   │   ├── hooks/                useDebounce, useDocumentTitle, useClickOutside
-│   │   ├── lib/                  async status type, error helper, formatters
+│   │   ├── hooks/                useDebounce, useDocumentTitle, useClickOutside, useRememberSearch
+│   │   ├── lib/                  async status type, error helper, formatters, navMemory
 │   │   └── styles/               tokens.css (design tokens, light/dark), global.css
 │   ├── core/                     ── DATA ACCESS
 │   │   ├── api/httpClient.ts     fetch wrapper, auth header, ApiError, token storage
 │   │   └── config.ts             API URL, mocks flag, storage keys
+│   ├── test/                     test setup: msw/node server, renderApp helper (A3)
 │   └── mocks/                    ── MOCK BACKEND (MSW)
 │       ├── browser.ts            setupWorker
 │       ├── handlers.ts           REST endpoints
-│       ├── db.ts                 in-memory users and 42 seeded analyses
+│       ├── handlers.test.ts      API access control tests (A3)
+│       ├── db.ts                 in-memory users (12) and 42 seeded analyses
 │       └── scoring.ts            heuristic multimodal scoring (imitates the ML model)
 ├── index.html
 ├── package.json
 ├── tsconfig*.json
-└── vite.config.ts                "@/" path alias
+├── vite.config.ts                "@/" path alias
+└── vitest.config.ts              test config (jsdom, msw/node)
 ```
 
 ## Dependency rules

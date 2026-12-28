@@ -14,13 +14,13 @@ import {
 export function SettingsContainer() {
   const dispatch = useAppDispatch()
   const settings = useAppSelector(selectSettings)
-  const { hasRole } = useAuth()
+  const { can } = useAuth()
 
   return (
     <Card title="Settings" subtitle="Saved automatically in this browser">
       <SettingsForm
         settings={settings}
-        showDeveloperOptions={hasRole('admin')}
+        showDeveloperOptions={can('settings:developer')}
         onThemeChange={(theme) => dispatch(themeChanged(theme))}
         onThresholdChange={(value) => dispatch(alertThresholdChanged(value))}
         onToggleNotify={() => dispatch(notifyOnCompleteToggled())}

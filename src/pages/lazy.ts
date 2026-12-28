@@ -14,3 +14,11 @@ export const AnalysisDetailsPage = lazy(() => import('@/pages/AnalysisDetailsPag
 export const ProfilePage = lazy(() => import('@/pages/ProfilePage'))
 export const SettingsPage = lazy(() => import('@/pages/SettingsPage'))
 
+
+// Admin module (Assignment 3) — downloaded only by administrators who open /admin
+export const AdminUsersPage = lazy(() => import('@/pages/admin/AdminUsersPage'))
+export const AdminUserPage = lazy(() => import('@/pages/admin/AdminUserPage'))
+export const AdminRolesPage = lazy(() => import('@/pages/admin/AdminRolesPage'))
+export const UserOverviewTab = lazy(() => import('@/pages/admin/UserTabPages').then((m) => ({ default: m.UserOverviewTab })))
+export const UserActivityTab = lazy(() => import('@/pages/admin/UserTabPages').then((m) => ({ default: m.UserActivityTab })))
+export const UserAccessTab = lazy(() => import('@/pages/admin/UserTabPages').then((m) => ({ default: m.UserAccessTab })))

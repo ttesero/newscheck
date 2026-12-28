@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1190" width="1400" height="1190" font-family="Inter, Segoe UI, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+<style>.t{font-size:14px;font-weight:700;fill:#0f172a}.s{font-size:12px;fill:#334155}.m{font-size:11.5px;fill:#64748b}.h{font-size:13px;font-weight:800;letter-spacing:1.2px;fill:#475569}code,.c{font-family:Consolas,monospace;font-size:12px;fill:#0b5f5d}</style></defs>
+<rect width="1400" height="1190" fill="#f8fafc"/>
+<text x="36" y="44" font-size="24" font-weight="800" fill="#0f172a">NewsCheck — Routing Architecture (React Router 7, Assignment 3)</text>
+<text x="36" y="68" class="s">Nested routes · shared layouts · guards by permission · URL params and query-string filters · every page lazy-loaded (React.lazy + Suspense)</text>
+<rect x="36" y="90" width="330" height="46" rx="9" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+<text x="48" y="111" class="t">createBrowserRouter(routes)</text>
+<text x="48" y="129" class="s">errorElement: RouteErrorPage (crash, failed chunk)</text>
+<rect x="90" y="156" width="300" height="46" rx="9" fill="#fdecec" stroke="#ef4444" stroke-width="1.4"/>
+<text x="102" y="177" class="t">/login  ·  GuestOnlyRoute</text>
+<text x="102" y="195" class="s">signed in → redirect to /</text>
+<path d="M60 136 V179 H90" fill="none" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="90" y="222" width="360" height="46" rx="9" fill="#fdecec" stroke="#ef4444" stroke-width="1.4"/>
+<text x="102" y="243" class="t">ProtectedRoute  (signed in?)</text>
+<text x="102" y="261" class="s">guest → /login, remembers state.from</text>
+<path d="M60 136 V245 H90" fill="none" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="140" y="288" width="420" height="46" rx="9" fill="#e8f0fe" stroke="#3b82f6" stroke-width="1.4"/>
+<text x="152" y="309" class="t">AppLayout</text>
+<text x="152" y="327" class="s">sidebar filtered by can() · breadcrumbs · ScrollRestoration</text>
+<path d="M116 268 V311 H140" fill="none" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="190" y="352" width="420" height="46" rx="9" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="202" y="373" class="t">index → HomeRedirect</text>
+<text x="202" y="391" class="s">dashboard:view ? /dashboard : /analyze</text>
+<path d="M166 334 V375 H190" fill="none" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="190" y="404" width="420" height="46" rx="9" fill="#fdecec" stroke="#ef4444" stroke-width="1.4"/>
+<text x="202" y="425" class="t">ProtectedRoute dashboard:view  →  /dashboard</text>
+<text x="202" y="443" class="s">admin, manager</text>
+<path d="M166 334 V427 H190" fill="none" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="190" y="456" width="420" height="46" rx="9" fill="#fdecec" stroke="#ef4444" stroke-width="1.4"/>
+<text x="202" y="477" class="t">ProtectedRoute dataset:view  →  /dataset?version=</text>
+<text x="202" y="495" class="s">admin, manager</text>
+<path d="M166 334 V479 H190" fill="none" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="190" y="508" width="420" height="46" rx="9" fill="#e3f5f3" stroke="#0b7f7c" stroke-width="1.4"/>
+<text x="202" y="529" class="t">/analyze   /profile   /settings</text>
+<text x="202" y="547" class="s">every role</text>
+<path d="M166 334 V531 H190" fill="none" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="190" y="560" width="420" height="46" rx="9" fill="#e3f5f3" stroke="#0b7f7c" stroke-width="1.4"/>
+<text x="202" y="581" class="t">/history?q=&amp;verdict=</text>
+<text x="202" y="599" class="s">filters in the URL, remembered by navMemory</text>
+<path d="M166 334 V583 H190" fill="none" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="190" y="612" width="420" height="46" rx="9" fill="#e3f5f3" stroke="#0b7f7c" stroke-width="1.4"/>
+<text x="202" y="633" class="t">/analyses/:id</text>
+<text x="202" y="651" class="s">dynamic param · back link uses state.from</text>
+<path d="M166 334 V635 H190" fill="none" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="190" y="664" width="470" height="46" rx="9" fill="#fdecec" stroke="#ef4444" stroke-width="1.4"/>
+<text x="202" y="685" class="t">/admin  ·  ProtectedRoute users:manage</text>
+<text x="202" y="703" class="s">admin only · manager &amp; user → /forbidden</text>
+<path d="M166 334 V687 H190" fill="none" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="240" y="726" width="400" height="46" rx="9" fill="#e8f0fe" stroke="#3b82f6" stroke-width="1.4"/>
+<text x="252" y="747" class="t">AdminLayout</text>
+<text x="252" y="765" class="s">header + tabs: Users | Roles &amp; permissions</text>
+<path d="M216 710 V749 H240" fill="none" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="290" y="788" width="330" height="30" rx="9" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="302" y="809" class="t">index → Navigate to "users"</text>
+<path d="M266 772 V803 H290" fill="none" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="290" y="830" width="380" height="46" rx="9" fill="#e3f5f3" stroke="#0b7f7c" stroke-width="1.4"/>
+<text x="302" y="851" class="t">users  (index)  ·  ?q=&amp;role=&amp;status=</text>
+<text x="302" y="869" class="s">list · filters in the URL · fetchUsers</text>
+<path d="M266 772 V853 H290" fill="none" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="290" y="888" width="420" height="46" rx="9" fill="#e8f0fe" stroke="#3b82f6" stroke-width="1.4"/>
+<text x="302" y="909" class="t">users/:userId  ·  UserDetailsLayout</text>
+<text x="302" y="927" class="s">loads user by :userId (fetchUserById) · 404 state</text>
+<path d="M266 772 V911 H290" fill="none" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="340" y="948" width="140" height="46" rx="9" fill="#e3f5f3" stroke="#0b7f7c" stroke-width="1.4"/>
+<text x="352" y="969" class="t">index → Overview</text>
+<text x="352" y="987" class="s">profile data</text>
+<rect x="490" y="948" width="140" height="46" rx="9" fill="#e3f5f3" stroke="#0b7f7c" stroke-width="1.4"/>
+<text x="502" y="969" class="t">activity</text>
+<text x="502" y="987" class="s">fetchUserActivity</text>
+<rect x="640" y="948" width="140" height="46" rx="9" fill="#e3f5f3" stroke="#0b7f7c" stroke-width="1.4"/>
+<text x="652" y="969" class="t">access</text>
+<text x="652" y="987" class="s">change role / block</text>
+<path d="M316 934 V971 H340" fill="none" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M316 971 V971" />
+<rect x="290" y="1008" width="330" height="46" rx="9" fill="#e3f5f3" stroke="#0b7f7c" stroke-width="1.4"/>
+<text x="302" y="1029" class="t">roles</text>
+<text x="302" y="1047" class="s">PermissionMatrix from ROLE_PERMISSIONS</text>
+<path d="M266 772 V1031 H290" fill="none" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="90" y="1072" width="300" height="46" rx="9" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="102" y="1093" class="t">/forbidden (403)  ·  *  (404)</text>
+<text x="102" y="1111" class="s">eager, always available</text>
+<path d="M60 136 V1095 H90" fill="none" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="790" y="90" width="574" height="300" rx="12" fill="#fff" stroke="#cbd5e1"/>
+<text x="808" y="116" class="h">ROLES → PERMISSIONS (lib/permissions.ts)</text>
+<text x="808" y="146" class="m">permission</text>
+<text x="1120" y="146" class="m" text-anchor="middle">Admin</text>
+<text x="1200" y="146" class="m" text-anchor="middle">Manager</text>
+<text x="1280" y="146" class="m" text-anchor="middle">User</text>
+<line x1="808" y1="153" x2="1346" y2="153" stroke="#eef2f7"/>
+<text x="808" y="172" class="c">analyses:create</text>
+<text x="1120" y="172" font-size="15" font-weight="800" fill="#16a34a" text-anchor="middle">✓</text>
+<text x="1200" y="172" font-size="15" font-weight="800" fill="#16a34a" text-anchor="middle">✓</text>
+<text x="1280" y="172" font-size="15" font-weight="800" fill="#16a34a" text-anchor="middle">✓</text>
+<line x1="808" y1="183" x2="1346" y2="183" stroke="#eef2f7"/>
+<text x="808" y="202" class="c">analyses:read-own</text>
+<text x="1120" y="202" font-size="15" font-weight="800" fill="#16a34a" text-anchor="middle">✓</text>
+<text x="1200" y="202" font-size="15" font-weight="800" fill="#16a34a" text-anchor="middle">✓</text>
+<text x="1280" y="202" font-size="15" font-weight="800" fill="#16a34a" text-anchor="middle">✓</text>
+<line x1="808" y1="213" x2="1346" y2="213" stroke="#eef2f7"/>
+<text x="808" y="232" class="c">analyses:read-all</text>
+<text x="1120" y="232" font-size="15" font-weight="800" fill="#16a34a" text-anchor="middle">✓</text>
+<text x="1200" y="232" font-size="15" font-weight="800" fill="#16a34a" text-anchor="middle">✓</text>
+<text x="1280" y="232" font-size="15" font-weight="800" fill="#94a3b8" text-anchor="middle">—</text>
+<line x1="808" y1="243" x2="1346" y2="243" stroke="#eef2f7"/>
+<text x="808" y="262" class="c">dashboard:view</text>
+<text x="1120" y="262" font-size="15" font-weight="800" fill="#16a34a" text-anchor="middle">✓</text>
+<text x="1200" y="262" font-size="15" font-weight="800" fill="#16a34a" text-anchor="middle">✓</text>
+<text x="1280" y="262" font-size="15" font-weight="800" fill="#94a3b8" text-anchor="middle">—</text>
+<line x1="808" y1="273" x2="1346" y2="273" stroke="#eef2f7"/>
+<text x="808" y="292" class="c">dataset:view</text>
+<text x="1120" y="292" font-size="15" font-weight="800" fill="#16a34a" text-anchor="middle">✓</text>
+<text x="1200" y="292" font-size="15" font-weight="800" fill="#16a34a" text-anchor="middle">✓</text>
+<text x="1280" y="292" font-size="15" font-weight="800" fill="#94a3b8" text-anchor="middle">—</text>
+<line x1="808" y1="303" x2="1346" y2="303" stroke="#eef2f7"/>
+<text x="808" y="322" class="c">users:manage</text>
+<text x="1120" y="322" font-size="15" font-weight="800" fill="#16a34a" text-anchor="middle">✓</text>
+<text x="1200" y="322" font-size="15" font-weight="800" fill="#94a3b8" text-anchor="middle">—</text>
+<text x="1280" y="322" font-size="15" font-weight="800" fill="#94a3b8" text-anchor="middle">—</text>
+<line x1="808" y1="333" x2="1346" y2="333" stroke="#eef2f7"/>
+<text x="808" y="352" class="c">settings:developer</text>
+<text x="1120" y="352" font-size="15" font-weight="800" fill="#16a34a" text-anchor="middle">✓</text>
+<text x="1200" y="352" font-size="15" font-weight="800" fill="#94a3b8" text-anchor="middle">—</text>
+<text x="1280" y="352" font-size="15" font-weight="800" fill="#94a3b8" text-anchor="middle">—</text>
+<rect x="790" y="410" width="574" height="300" rx="12" fill="#fff" stroke="#cbd5e1"/>
+<text x="808" y="436" class="h">ROUTE → DATA: /admin/users/u4/activity</text>
+<circle cx="820" cy="464" r="10" fill="#0b7f7c"/><text x="820" y="468" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">1</text>
+<text x="840" y="468" class="s">Guard checks the session and users:manage</text>
+<circle cx="820" cy="493" r="10" fill="#0b7f7c"/><text x="820" y="497" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">2</text>
+<text x="840" y="497" class="s">AdminLayout + UserDetailsLayout render (lazy chunks)</text>
+<circle cx="820" cy="522" r="10" fill="#0b7f7c"/><text x="820" y="526" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">3</text>
+<text x="840" y="526" class="s">useParams() → userId = "u4"</text>
+<circle cx="820" cy="551" r="10" fill="#0b7f7c"/><text x="820" y="555" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">4</text>
+<text x="840" y="555" class="s">dispatch(fetchUserById("u4")) — skipped if cached (condition)</text>
+<circle cx="820" cy="580" r="10" fill="#0b7f7c"/><text x="820" y="584" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">5</text>
+<text x="840" y="584" class="s">API checks the token &amp; permission again → 200 / 401 / 403 / 404</text>
+<circle cx="820" cy="609" r="10" fill="#0b7f7c"/><text x="820" y="613" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">6</text>
+<text x="840" y="613" class="s">slice: status idle → loading → succeeded | failed</text>
+<circle cx="820" cy="638" r="10" fill="#0b7f7c"/><text x="820" y="642" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">7</text>
+<text x="840" y="642" class="s">AsyncView: spinner / error + retry / content</text>
+<circle cx="820" cy="667" r="10" fill="#0b7f7c"/><text x="820" y="671" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">8</text>
+<text x="840" y="671" class="s">Activity tab: fetchUserActivity("u4"); leaving aborts it</text>
+<rect x="790" y="730" width="574" height="216" rx="12" fill="#fff" stroke="#cbd5e1"/>
+<text x="808" y="756" class="h">NAVIGATION STATE</text>
+<text x="808" y="786" class="s">•  Filters live in the query string: bookmarkable, survive reload</text>
+<text x="808" y="816" class="s">•  navMemory: menu and breadcrumb links restore the last filters</text>
+<text x="808" y="846" class="s">•  Links pass state.from → "Back" returns to the same filtered view</text>
+<text x="808" y="876" class="s">•  ScrollRestoration: back/forward restores the scroll position</text>
+<text x="808" y="906" class="s">•  Lazy chunk download fails → RouteErrorPage with "Reload"</text>
+<rect x="40" y="1152" width="16" height="16" rx="4" fill="#fdecec" stroke="#ef4444"/>
+<text x="62" y="1165" class="s">guard</text>
+<rect x="117" y="1152" width="16" height="16" rx="4" fill="#e8f0fe" stroke="#3b82f6"/>
+<text x="139" y="1165" class="s">layout route</text>
+<rect x="243" y="1152" width="16" height="16" rx="4" fill="#e3f5f3" stroke="#0b7f7c"/>
+<text x="265" y="1165" class="s">lazy page</text>
+<rect x="348" y="1152" width="16" height="16" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="370" y="1165" class="s">redirect / static</text>
+</svg>
